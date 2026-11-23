@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Modal from "./Modal";
+import PasswordInput from "./PasswordInput";
 import { updateProfile } from "@/lib/api";
 
 type ProfileModalProps = {
@@ -105,34 +106,31 @@ export default function ProfileModal({
 
         <label className="field">
           Password saat ini *
-          <input
-            type="password"
+          <PasswordInput
+            value={currentPassword}
+            onChange={setCurrentPassword}
             autoComplete="current-password"
             required
-            value={currentPassword}
-            onChange={(event) => setCurrentPassword(event.target.value)}
           />
         </label>
 
         <div className="row2">
           <label className="field">
             Password baru
-            <input
-              type="password"
-              autoComplete="new-password"
-              placeholder="Kosongkan bila tetap"
+            <PasswordInput
               value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
+              onChange={setNewPassword}
+              placeholder="Kosongkan bila tetap"
+              autoComplete="new-password"
             />
           </label>
           <label className="field">
             Ulangi password baru
-            <input
-              type="password"
-              autoComplete="new-password"
-              placeholder="Ulangi password baru"
+            <PasswordInput
               value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
+              onChange={setConfirmPassword}
+              placeholder="Ulangi password baru"
+              autoComplete="new-password"
             />
           </label>
         </div>

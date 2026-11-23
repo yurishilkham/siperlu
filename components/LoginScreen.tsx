@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import PasswordInput from "./PasswordInput";
 
 type LoginScreenProps = {
   onLogin: (email: string, password: string) => Promise<void>;
@@ -47,13 +48,12 @@ export default function LoginScreen({
         </label>
         <label className="field">
           Password
-          <input
-            type="password"
+          <PasswordInput
+            value={password}
+            onChange={setPassword}
             placeholder="••••••"
             autoComplete="current-password"
             required
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
           />
         </label>
         {error ? <p className="form-error">{error}</p> : null}
