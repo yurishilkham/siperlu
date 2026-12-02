@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Modal from "./Modal";
+import DocumentPreview from "./DocumentPreview";
 import { CATEGORY_LABEL } from "@/lib/data";
-import { archiveSheetHtml } from "@/lib/pdf";
 import type { ArchiveDoc } from "@/lib/types";
 
 type RecentTableProps = {
@@ -116,15 +116,10 @@ export default function RecentTable({
         id="modalTerbaru"
       >
         <div className="modal-head">
-          <h3 id="judulTerbaru">Pratinjau Berkas</h3>
-          <p>Ringkasan metadata dokumen dalam format lembar resmi.</p>
+          <h3 id="judulTerbaru">Review Dokumen</h3>
+          <p>{preview ? preview.title : "Berkas PDF lengkap yang diunggah."}</p>
         </div>
-        <div
-          className="doc-paper modal-doc"
-          dangerouslySetInnerHTML={{
-            __html: preview ? archiveSheetHtml(preview) : "",
-          }}
-        />
+        {preview ? <DocumentPreview doc={preview} /> : null}
         <div className="modal-actions">
           <button
             className="btn-secondary btn-sm"
@@ -133,6 +128,16 @@ export default function RecentTable({
           >
             Tutup
           </button>
+          {preview?.file ? (
+            <a
+              className="btn-secondary btn-sm"
+              href={preview.file.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buka di tab baru
+            </a>
+          ) : null}
           <button
             className="btn-primary btn-sm"
             type="button"

@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Modal from "./Modal";
 import DocumentFormModal from "./DocumentFormModal";
+import DocumentPreview from "./DocumentPreview";
 import {
   CATEGORIES,
   CATEGORY_LABEL,
   DEFAULT_FILTER,
   documentMatchesQuery,
 } from "@/lib/data";
-import { archiveSheetHtml } from "@/lib/pdf";
 import type {
   ArchiveDoc,
   ArchiveDocDraft,
@@ -40,14 +40,11 @@ export default function ArchiveCatalog({
   onDeleteDoc,
   loading = false,
 }: ArchiveCatalogProps) {
-  const [detailId, setDetailId] = useState<string | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const detailRef = useRef<HTMLDivElement>(null);
 
-  const detail = documents.find((document) => document.id === detailId) ?? null;
   const preview = documents.find((document) => document.id === previewId) ?? null;
   const editing = editingId
     ? documents.find((document) => document.id === editingId) ?? null
@@ -63,18 +60,10 @@ export default function ArchiveCatalog({
   );
 
   useEffect(() => {
-    if (!detailId) return;
-    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [detailId]);
-
-  useEffect(() => {
-    if (detailId && !documents.some((document) => document.id === detailId)) {
-      setDetailId(null);
-    }
     if (previewId && !documents.some((document) => document.id === previewId)) {
       setPreviewId(null);
     }
-  }, [documents, detailId, previewId]);
+  }, [documents, previewId]);
 
   useEffect(() => {
     if (filter.tahun && !yearOptions.includes(filter.tahun)) {
@@ -255,51 +244,6 @@ export default function ArchiveCatalog({
         </aside>
 
         <div className="katalog-main">
-          {detail ? (
-            <div
-              className="detail-box"
-              id="detailBox"
-              aria-live="polite"
-              ref={detailRef}
-            >
-              <div className="detail-head">
-                <span className="detail-icon" aria-hidden="true">
-                  i
-                </span>
-                <div>
-                  <small>Detail dokumen</small>
-                  <b>{detail.title}</b>
-                </div>
-                <button
-                  type="button"
-                  className="detail-close"
-                  aria-label="Tutup detail"
-                  onClick={() => setDetailId(null)}
-                >
-                  &times;
-                </button>
-              </div>
-              <div className="detail-meta">
-                <span>
-                  <small>Kategori</small>
-                  <b>{CATEGORY_LABEL[detail.category]}</b>
-                </span>
-                <span>
-                  <small>Tahun</small>
-                  <b>{detail.year}</b>
-                </span>
-                <span>
-                  <small>Tentang</small>
-                  <b>{detail.about}</b>
-                </span>
-                <span>
-                  <small>Berkas</small>
-                  <b>{detail.fileLabel}</b>
-                </span>
-              </div>
-            </div>
-          ) : null}
-
           <div className="table-wrap">
             <table className="wf-table tabel-arsip" id="tabelArsip">
               <thead>
@@ -344,7 +288,7 @@ export default function ArchiveCatalog({
                           <button
                             type="button"
                             className="btn-small"
-                            onClick={() => setDetailId(document.id)}
+                            onClick={() => setPreviewId(document.id)}
                           >
                             Detail
                           </button>
@@ -421,15 +365,10 @@ export default function ArchiveCatalog({
         id="modalPratinjau"
       >
         <div className="modal-head">
-          <h3 id="judulPratinjau">Pratinjau Berkas</h3>
-          <p>Ringkasan metadata dokumen dalam format lembar resmi.</p>
+          <h3 id="judulPratinjau">Review Dokumen</h3>
+          <p>{preview ? preview.title : "Berkas PDF lengkap yang diunggah."}</p>
         </div>
-        <div
-          className="doc-paper modal-doc"
-          dangerouslySetInnerHTML={{
-            __html: preview ? archiveSheetHtml(preview) : "",
-          }}
-        />
+        {preview ? <DocumentPreview doc={preview} /> : null}
         <div className="modal-actions">
           <button
             className="btn-secondary btn-sm"
@@ -438,6 +377,16 @@ export default function ArchiveCatalog({
           >
             Tutup
           </button>
+          {preview?.file ? (
+            <a
+              className="btn-secondary btn-sm"
+              href={preview.file.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buka di tab baru
+            </a>
+          ) : null}
           <button
             className="btn-primary btn-sm"
             type="button"
@@ -494,9 +443,6 @@ export default function ArchiveCatalog({
             onClick={() => {
               if (!deleting) return;
               onDeleteDoc?.(deleting.id);
-              setDetailId((current) =>
-                current === deleting.id ? null : current,
-              );
               setPreviewId((current) =>
                 current === deleting.id ? null : current,
               );

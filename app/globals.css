@@ -1762,3 +1762,15 @@ html{scroll-behavior:smooth}
 .pw-toggle:hover{background:#f1f5fb;color:var(--navy-900)}
 .pw-toggle:focus-visible{outline:2px solid #1a5ae0;outline-offset:1px}
 .pw-toggle svg{width:18px;height:18px}
+
+/* Document review */
+.review-meta{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px;display:grid}
+.review-meta>span{border-left:2px solid #dfe7f1;min-width:0;padding:0 0 0 10px}
+.review-meta small{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;font-size:11px;font-weight:800;display:block}
+.review-meta b{color:var(--ink-soft);overflow-wrap:anywhere;font-size:11.5px;font-weight:700;display:block}
+.review-frame{background:#f8fafc;border:1px solid #dfe6ef;border-radius:13px;width:100%;height:min(66vh,700px);min-height:420px;display:block}
+.review-help{color:var(--muted);margin:10px 0 0;font-size:11.5px;line-height:1.6}
+.review-help a{color:var(--brand-blue-deep);font-weight:700;text-decoration:none}
+.review-help a:hover{text-decoration:underline}
+.review-empty{color:var(--muted);background:#f8fafc;border:1px dashed #dbe3ee;border-radius:12px;margin:0;padding:28px 18px;text-align:center;font-size:12px}
+@media (max-width:720px){.review-frame{height:60vh;min-height:340px}}
