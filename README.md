@@ -111,7 +111,14 @@ Sesi memakai cookie `HttpOnly` bertanda tangan HMAC (12 jam). Password disimpan 
 
 ## Lembar & PDF arsip
 
-Tombol `Detail` (admin) dan `Lihat` (publik) membuka modal yang **hanya menampilkan berkas PDF asli yang diunggah** lewat penampil PDF browser (bisa scroll dan zoom). Bila dokumen belum punya berkas, modal menampilkan keterangan. Tombol `Unduh` di tabel katalog mengunduh berkas asli; bila belum ada berkas, lembar resmi ber-kop Bawaslu dibuat sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
+Tombol `Detail` (admin) dan `Lihat` (publik) membuka modal yang **hanya menampilkan isi lengkap berkas PDF yang diunggah**. Halaman dirender satu per satu dengan **PDF.js** di dalam canvas — tanpa toolbar penampil PDF browser — dan dimuat mengikuti gulir. Bila dokumen belum punya berkas, modal menampilkan keterangan. Tombol `Unduh` di tabel katalog mengunduh berkas asli; bila belum ada berkas, lembar resmi ber-kop Bawaslu dibuat sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
+
+Saat memperbarui `pdfjs-dist`, salin ulang aset berikut agar cocok dengan versi library:
+
+```bash
+cp node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs public/pdf.worker.min.mjs
+cp -r node_modules/pdfjs-dist/standard_fonts public/pdfjs/
+```
 
 ## Tampilan (app shell dashboard)
 
@@ -121,7 +128,7 @@ Isi papan (`components/HeroBanner`, `StatCards`, `RecentTable`, `QuickSearchCard
 
 - Hero banner navy bergradien: judul dengan penekanan emas, kolom pencarian, tombol `Cari`, dan foto jajaran.
 - Empat kartu statistik: Total Arsip, Arsip Tersedia, Kali Diunduh, dan Arsip Terbaru.
-- Tabel `Arsip Terbaru` (5 dokumen terbaru) dengan tombol mata untuk membuka berkas PDF asli; modal hanya menampilkan berkasnya.
+- Tabel `Arsip Terbaru` (5 dokumen terbaru) dengan tombol mata untuk membuka isi lengkap berkas PDF, dirender per halaman seperti dokumen.
 - Kartu `Pencarian Cepat` (tile Peraturan, Bawaslu, KPU, SK & BA) dan donat `Statistik Arsip` per kategori.
 - Kategori arsip dan katalog terpadu; pil kategori di tabel berwarna per kategori (`data-kat`).
 - Footer ringkas.

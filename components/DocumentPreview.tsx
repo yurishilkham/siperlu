@@ -1,3 +1,4 @@
+import PdfPreview from "./PdfPreview";
 import type { ArchiveDoc } from "@/lib/types";
 
 type DocumentPreviewProps = {
@@ -13,11 +14,5 @@ export default function DocumentPreview({ doc }: DocumentPreviewProps) {
     );
   }
 
-  return (
-    <iframe
-      className="review-frame"
-      src={doc.file.url}
-      title={`Berkas ${doc.title}`}
-    />
-  );
+  return <PdfPreview url={doc.file.url} title={doc.title} />;
 }
