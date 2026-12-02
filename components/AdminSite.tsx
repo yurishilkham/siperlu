@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Shell from "./Shell";
 import AppFooter from "./AppFooter";
 import HeroBanner from "./HeroBanner";
@@ -41,6 +41,8 @@ export default function AdminSite() {
   const [filter, setFilter] = useState<ArchiveFilter>(DEFAULT_FILTER);
   const [heroQuery, setHeroQuery] = useState("");
   const [downloads, setDownloads] = useState(0);
+  const [revealId, setRevealId] = useState<string | null>(null);
+  const clearReveal = useCallback(() => setRevealId(null), []);
 
   useEffect(() => {
     fetchSession()
@@ -150,6 +152,33 @@ export default function AdminSite() {
     window.scrollTo({ top: 0 });
   }
 
+  function showSavedDocument(saved: ArchiveDoc) {
+    setFilter((previous) => {
+      const categoryHidden =
+        previous.cat !== "semua" && previous.cat !== saved.category;
+      const yearHidden =
+        Boolean(previous.tahun) && previous.tahun !== saved.year;
+      const searchHidden =
+        Boolean(previous.q.trim()) &&
+        !documentMatchesQuery(saved, previous.q);
+
+      if (!categoryHidden && !yearHidden && !searchHidden) return previous;
+
+      return {
+        ...previous,
+        cat: categoryHidden ? "semua" : previous.cat,
+        tahun: yearHidden ? "" : previous.tahun,
+        q: searchHidden ? "" : previous.q,
+      };
+    });
+    setHeroQuery((previous) => {
+      const keyword = previous.trim();
+      return keyword && !documentMatchesQuery(saved, keyword)
+        ? ""
+        : previous;
+    });
+  }
+
   async function handleSaveDoc(draft: ArchiveDocDraft, file: File | null) {
     const saved = await saveDocument(draft, file);
     setDocuments((previous) =>
@@ -159,6 +188,8 @@ export default function AdminSite() {
           )
         : [saved, ...previous],
     );
+    showSavedDocument(saved);
+    setRevealId(saved.id);
   }
 
   async function handleDeleteDoc(id: string) {
@@ -226,6 +257,8 @@ export default function AdminSite() {
           onSaveDoc={handleSaveDoc}
           onDeleteDoc={handleDeleteDoc}
           loading={loading}
+          revealId={revealId}
+          onRevealDone={clearReveal}
         />
         <AppFooter />
       </div>

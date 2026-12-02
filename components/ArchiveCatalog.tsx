@@ -27,6 +27,8 @@ type ArchiveCatalogProps = {
   onSaveDoc?: (draft: ArchiveDocDraft, file: File | null) => Promise<void>;
   onDeleteDoc?: (id: string) => void;
   loading?: boolean;
+  revealId?: string | null;
+  onRevealDone?: () => void;
 };
 
 export default function ArchiveCatalog({
@@ -39,6 +41,8 @@ export default function ArchiveCatalog({
   onSaveDoc,
   onDeleteDoc,
   loading = false,
+  revealId = null,
+  onRevealDone,
 }: ArchiveCatalogProps) {
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -70,6 +74,26 @@ export default function ArchiveCatalog({
       onFilterChange({ ...filter, tahun: "" });
     }
   }, [filter, yearOptions, onFilterChange]);
+
+  useEffect(() => {
+    if (!revealId) return;
+
+    let doneTimer = 0;
+    const startTimer = window.setTimeout(() => {
+      const row = document.getElementById(`doc-row-${revealId}`);
+      if (!row) {
+        onRevealDone?.();
+        return;
+      }
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      doneTimer = window.setTimeout(() => onRevealDone?.(), 3000);
+    }, 120);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      window.clearTimeout(doneTimer);
+    };
+  }, [revealId, onRevealDone]);
 
   const rows = useMemo(() => {
     const query = filter.q.trim();
@@ -259,7 +283,13 @@ export default function ArchiveCatalog({
               <tbody>
                 {rows.length ? (
                   rows.map((document, index) => (
-                    <tr key={document.id}>
+                    <tr
+                      key={document.id}
+                      id={`doc-row-${document.id}`}
+                      className={
+                        revealId === document.id ? "is-revealed" : undefined
+                      }
+                    >
                       <td className="cell-no">{index + 1}</td>
                       <td>
                         <div className="doc-title-cell">

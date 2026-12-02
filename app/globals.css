@@ -422,6 +422,11 @@ section[id]{scroll-margin-top:96px}
  padding:12px 14px}
 .wf-table tbody tr{transition:background .14s}
 .wf-table tbody tr:hover{background:#f8fbff}
+.tabel-arsip tbody tr.is-revealed{animation:row-reveal 3s ease-out both}
+@keyframes row-reveal{
+  0%,30%{background:#fff3bf}
+  100%{background:transparent}
+}
 .wf-table tbody tr:last-child td{border-bottom:none}
 .wf-table tbody tr:last-child td:first-child{border-bottom-left-radius:13px}
 .wf-table tbody tr:last-child td:last-child{border-bottom-right-radius:13px}
