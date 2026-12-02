@@ -111,7 +111,7 @@ Sesi memakai cookie `HttpOnly` bertanda tangan HMAC (12 jam). Password disimpan 
 
 ## Lembar & PDF arsip
 
-Tombol `Detail` (admin) dan `Lihat` (publik) membuka modal **review berkas**: metadata dokumen plus berkas PDF asli yang diunggah, ditampilkan penuh lewat penampil PDF browser. Modal menyediakan `Buka di tab baru` dan `Unduh PDF`. Bila dokumen belum punya berkas, modal menampilkan keterangan; tombol `Unduh` lalu membuat lembar resmi ber-kop Bawaslu sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
+Tombol `Detail` (admin) dan `Lihat` (publik) membuka modal yang **hanya menampilkan berkas PDF asli yang diunggah** lewat penampil PDF browser (bisa scroll dan zoom). Bila dokumen belum punya berkas, modal menampilkan keterangan. Tombol `Unduh` di tabel katalog mengunduh berkas asli; bila belum ada berkas, lembar resmi ber-kop Bawaslu dibuat sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
 
 ## Tampilan (app shell dashboard)
 
@@ -121,7 +121,7 @@ Isi papan (`components/HeroBanner`, `StatCards`, `RecentTable`, `QuickSearchCard
 
 - Hero banner navy bergradien: judul dengan penekanan emas, kolom pencarian, tombol `Cari`, dan foto jajaran.
 - Empat kartu statistik: Total Arsip, Arsip Tersedia, Kali Diunduh, dan Arsip Terbaru.
-- Tabel `Arsip Terbaru` (5 dokumen terbaru) dengan tombol mata untuk review berkas PDF asli; modalnya juga menyediakan `Buka di tab baru` dan `Unduh PDF`.
+- Tabel `Arsip Terbaru` (5 dokumen terbaru) dengan tombol mata untuk membuka berkas PDF asli; modal hanya menampilkan berkasnya.
 - Kartu `Pencarian Cepat` (tile Peraturan, Bawaslu, KPU, SK & BA) dan donat `Statistik Arsip` per kategori.
 - Kategori arsip dan katalog terpadu; pil kategori di tabel berwarna per kategori (`data-kat`).
 - Footer ringkas.

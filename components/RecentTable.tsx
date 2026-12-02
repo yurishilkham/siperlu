@@ -13,7 +13,6 @@ type RecentTableProps = {
 
 export default function RecentTable({
   documents,
-  onDownload,
 }: RecentTableProps) {
   const [previewId, setPreviewId] = useState<string | null>(null);
   const recent = [...documents]
@@ -115,39 +114,10 @@ export default function RecentTable({
         size="besar"
         id="modalTerbaru"
       >
-        <div className="modal-head">
-          <h3 id="judulTerbaru">Review Dokumen</h3>
-          <p>{preview ? preview.title : "Berkas PDF lengkap yang diunggah."}</p>
-        </div>
+        <h3 id="judulTerbaru" className="sr-only">
+          Review berkas {preview?.title ?? ""}
+        </h3>
         {preview ? <DocumentPreview doc={preview} /> : null}
-        <div className="modal-actions">
-          <button
-            className="btn-secondary btn-sm"
-            type="button"
-            onClick={() => setPreviewId(null)}
-          >
-            Tutup
-          </button>
-          {preview?.file ? (
-            <a
-              className="btn-secondary btn-sm"
-              href={preview.file.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Buka di tab baru
-            </a>
-          ) : null}
-          <button
-            className="btn-primary btn-sm"
-            type="button"
-            onClick={() => {
-              if (preview) onDownload(preview);
-            }}
-          >
-            Unduh PDF
-          </button>
-        </div>
       </Modal>
     </section>
   );

@@ -364,39 +364,10 @@ export default function ArchiveCatalog({
         size="besar"
         id="modalPratinjau"
       >
-        <div className="modal-head">
-          <h3 id="judulPratinjau">Review Dokumen</h3>
-          <p>{preview ? preview.title : "Berkas PDF lengkap yang diunggah."}</p>
-        </div>
+        <h3 id="judulPratinjau" className="sr-only">
+          Review berkas {preview?.title ?? ""}
+        </h3>
         {preview ? <DocumentPreview doc={preview} /> : null}
-        <div className="modal-actions">
-          <button
-            className="btn-secondary btn-sm"
-            type="button"
-            onClick={() => setPreviewId(null)}
-          >
-            Tutup
-          </button>
-          {preview?.file ? (
-            <a
-              className="btn-secondary btn-sm"
-              href={preview.file.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Buka di tab baru
-            </a>
-          ) : null}
-          <button
-            className="btn-primary btn-sm"
-            type="button"
-            onClick={() => {
-              if (preview) onDownload(preview);
-            }}
-          >
-            Unduh PDF
-          </button>
-        </div>
       </Modal>
 
       <DocumentFormModal
