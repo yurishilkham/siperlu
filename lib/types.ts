@@ -31,6 +31,8 @@ export interface ArchiveDoc {
   about: string;
   fileLabel: string;
   file?: ArchiveFile | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export type ArchiveDocDraft = Omit<ArchiveDoc, "id"> & { id?: string };

@@ -18,6 +18,8 @@ import type {
   CategoryKey,
 } from "@/lib/types";
 
+const REFRESH_INTERVAL_MS = 30_000;
+
 export default function PublicSite() {
   const [documents, setDocuments] = useState<ArchiveDoc[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,24 +30,59 @@ export default function PublicSite() {
 
   useEffect(() => {
     let active = true;
+    let inFlight = false;
 
-    fetchDocuments()
-      .then((items) => {
-        if (active) setDocuments(items);
-      })
-      .catch((error: unknown) => {
-        if (active) {
-          setLoadError(
-            error instanceof Error ? error.message : "Gagal memuat arsip.",
-          );
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+    async function load(silent: boolean) {
+      if (inFlight) return;
+      inFlight = true;
+
+      try {
+        const items = await fetchDocuments();
+        if (!active) return;
+
+        setDocuments((previous) => {
+          const changed =
+            previous.length !== items.length ||
+            items.some((item, index) => {
+              const current = previous[index];
+              return (
+                !current ||
+                current.id !== item.id ||
+                current.updatedAt !== item.updatedAt
+              );
+            });
+          return changed ? items : previous;
+        });
+        setLoadError("");
+      } catch (error: unknown) {
+        if (!active || silent) return;
+        setLoadError(
+          error instanceof Error ? error.message : "Gagal memuat arsip.",
+        );
+      } finally {
+        if (active && !silent) setLoading(false);
+        inFlight = false;
+      }
+    }
+
+    void load(false);
+
+    const interval = window.setInterval(() => {
+      void load(true);
+    }, REFRESH_INTERVAL_MS);
+
+    function refreshWhenVisible() {
+      if (document.visibilityState === "visible") void load(true);
+    }
+
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
 
     return () => {
       active = false;
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
   }, []);
 
