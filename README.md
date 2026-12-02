@@ -111,7 +111,7 @@ Sesi memakai cookie `HttpOnly` bertanda tangan HMAC (12 jam). Password disimpan 
 
 ## Lembar & PDF arsip
 
-Tombol `Detail` (admin) dan `Lihat` (publik) membuka modal yang **hanya menampilkan isi lengkap berkas PDF yang diunggah**. Halaman dirender satu per satu dengan **PDF.js** di dalam canvas — tanpa toolbar penampil PDF browser — dan dimuat mengikuti gulir. Bila dokumen belum punya berkas, modal menampilkan keterangan. Tombol `Unduh` di tabel katalog mengunduh berkas asli; bila belum ada berkas, lembar resmi ber-kop Bawaslu dibuat sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
+Tombol `Detail` (admin dan publik) membuka modal yang **hanya menampilkan isi lengkap berkas PDF yang diunggah**. Halaman dirender satu per satu dengan **PDF.js** di dalam canvas — tanpa toolbar penampil PDF browser — dan dimuat mengikuti gulir. Bagi pengunjung publik, aksi pada katalog hanya **Detail** dan **Unduh**. Bila dokumen belum punya berkas, modal menampilkan keterangan. Tombol `Unduh` di tabel katalog mengunduh berkas asli; bila belum ada berkas, lembar resmi ber-kop Bawaslu dibuat sebagai PDF **F4/Folio (210×330mm)** lewat dialog cetak — izinkan pop-up agar kop termuat.
 
 Saat memperbarui `pdfjs-dist`, salin ulang aset berikut agar cocok dengan versi library:
 

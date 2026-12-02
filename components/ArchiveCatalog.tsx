@@ -312,15 +312,7 @@ export default function ArchiveCatalog({
                                 Hapus
                               </button>
                             </>
-                          ) : (
-                            <button
-                              type="button"
-                              className="btn-small"
-                              onClick={() => setPreviewId(document.id)}
-                            >
-                              Lihat
-                            </button>
-                          )}
+                          ) : null}
                           <button
                             type="button"
                             className="btn-small btn-icon"
