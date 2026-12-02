@@ -8,7 +8,7 @@
 export const CATEGORIES: Category[] = [
   {
     key: "htn",
-    label: "HTN",
+    label: "HTN (Hukum Tata Negara)",
     short: "UU Pemilu & Pemilihan",
     description: "UU",
     icon: "UU",

@@ -19,7 +19,7 @@ const TILES: Array<{
   label: string;
   icon: "scale" | "shield" | "mail" | "folder";
 }> = [
-  { cat: "htn", label: "HTN", icon: "scale" },
+  { cat: "htn", label: "HTN (Hukum Tata Negara)", icon: "scale" },
   { cat: "bawaslu", label: "BAWASLU", icon: "shield" },
   { cat: "kpu", label: "KPU", icon: "mail" },
   { cat: "dkpp", label: "DKPP", icon: "folder" },

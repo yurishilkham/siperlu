@@ -11,7 +11,7 @@ const GROUPS: Array<{
   color: string;
   cats: CategoryKey[];
 }> = [
-  { label: "HTN", color: "#2563eb", cats: ["htn"] },
+  { label: "HTN (Hukum Tata Negara)", color: "#2563eb", cats: ["htn"] },
   { label: "BAWASLU", color: "#10b981", cats: ["bawaslu"] },
   { label: "KPU", color: "#8b5cf6", cats: ["kpu"] },
   { label: "DKPP", color: "#f59e0b", cats: ["dkpp"] },
